@@ -1,0 +1,28 @@
+Cada archivo dia-N.jpg es la foto del sobre N. Para cambiar una foto de dia, intercambia los nombres.
+
+dia-1.jpg -> Día de decoración navideña
+dia-2.jpg -> Una napolitana
+dia-3.jpg -> Un beso bonito
+dia-4.jpg -> Comer en Honest Greens
+dia-5.jpg -> Día de ver Coraline
+dia-6.jpg -> Noche de Overcooked
+dia-7.jpg -> Tarde de manta y abrazos
+dia-8.jpg -> Chocolate con churros
+dia-9.jpg -> Te ordeno la habitación
+dia-10.jpg -> Noche de estrellas
+dia-11.jpg -> Un masaje
+dia-12.jpg -> Te digo que sí
+dia-13.jpg -> Atardecer en el aeropuerto
+dia-14.jpg -> Paseo por el pantano
+dia-15.jpg -> Día de mascarillas
+dia-16.jpg -> Te cocino lo que quieras
+dia-17.jpg -> Un Smöoy
+dia-18.jpg -> Paseo por la playa
+dia-19.jpg -> Aljub y te regalo lo que quieras
+dia-20.jpg -> Un audio bonito
+dia-21.jpg -> Luces de Navidad
+dia-22.jpg -> Galletas de Navidad
+dia-23.jpg -> Cena romántica
+dia-24.jpg -> Una carta de amor
+
+extra/: fotos que se quedaron sin dia.

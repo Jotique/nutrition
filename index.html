@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c0716"><title>Nuestro Adviento · Alba</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;600&display=swap');
+:root{--pk:#ffc2e0;--pk2:#ff8fc0;--cr:#fff4f8;--gd:#ffd98a;--bry:#4a0f33;--rd:#e0457d}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Outfit',sans-serif;color:var(--cr);background:linear-gradient(180deg,#3a0f2d,#1d0618 60%,#14040f);min-height:100vh;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 18px}
+nav{display:flex;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 0 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+nav b{font-weight:600}nav i{font-style:normal;color:var(--gd);margin-right:8px}nav span{color:var(--pk)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:13vh}
+.hero::before{content:"";position:absolute;inset:0 0 35% 0;background:radial-gradient(55% 55% at 50% 40%,rgba(20,4,15,.75),transparent);z-index:-1}
+.kick{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--pk)}
+h1{font-family:'Italiana',serif;font-weight:400;font-size:clamp(52px,15vw,108px);line-height:1;margin:14px 0;color:var(--cr);text-shadow:0 2px 30px rgba(20,4,15,.8)}
+h1 em{display:block;font-style:normal;color:var(--gd)}
+.sub{max-width:420px;font-weight:300;line-height:1.7;color:#ffe3f0;font-size:16px;text-shadow:0 1px 16px rgba(20,4,15,.9)}
+.go{margin-top:26px;display:inline-flex;padding:14px 26px;border-radius:30px;background:var(--cr);color:var(--bry);font:600 14px 'Outfit';text-decoration:none;box-shadow:0 12px 34px -8px rgba(255,143,192,.8)}
+[data-r]{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.22,.7,.2,1),transform .9s cubic-bezier(.22,.7,.2,1);transition-delay:var(--d,0ms)}
+[data-r].vis{opacity:1;transform:none}
+#cal{padding:2vh 0 10vh}
+.head{text-align:center;margin-bottom:22px}.head h2{font-family:'Italiana',serif;font-weight:400;font-size:clamp(38px,8vw,60px);margin-top:8px}
+.board{background:#ffd6e8 radial-gradient(circle,#fff4f8 1.6px,transparent 2.2px) 0 0/22px 22px;border:5px solid var(--cr);border-radius:30px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;box-shadow:0 0 0 2px rgba(255,143,192,.6),0 30px 80px -20px rgba(240,106,168,.6)}
+@media(min-width:620px){.board{grid-template-columns:repeat(4,1fr);gap:16px;padding:24px}}
+@media(min-width:960px){.board{grid-template-columns:repeat(6,1fr)}}
+.bt{grid-column:1/-1;text-align:center;font-family:'Italiana',serif;font-size:24px;letter-spacing:.14em;color:var(--bry)}
+.cell{position:relative;aspect-ratio:1/1.12;perspective:700px;cursor:pointer}
+.c0{--a:#ff8fc0;--b:#f06aa8;--bd:#fff4f8}.c1{--a:#fff4f8;--b:#ffd6e8;--bd:#ff8fc0}.c2{--a:#a8f0cf;--b:#6fd8a8;--bd:#fff4f8}.c3{--a:#e0457d;--b:#b8265f;--bd:#ffd98a}
+.ins{position:absolute;inset:0;border-radius:16px;background:#fff4f8 var(--ph,none) center/cover;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:7px;box-shadow:inset 0 0 0 2px #fff4f8}
+.ins span{align-self:flex-start;background:var(--cr);color:var(--bry);border-radius:9px;padding:3px 8px;font-size:11px;font-weight:600;line-height:1.25}
+.ins::before{content:attr(data-d);position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--cr);color:var(--bry);font:600 12px/24px 'Outfit';text-align:center}
+.got .ins span::after{content:' ✓';color:#0a8a55}
+.door{position:absolute;inset:0;transform-origin:left center;transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
+.open .door{transform:rotateY(82deg)}
+.f{position:absolute;inset:0;border-radius:16px;background:linear-gradient(150deg,var(--a),var(--b));border:2px solid rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden;box-shadow:0 8px 18px -8px rgba(160,30,90,.7)}
+.f::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:9px;margin-left:-4.5px;background:var(--bd);opacity:.75}
+.f b{position:relative;font-family:'Italiana',serif;font-weight:400;font-size:32px;line-height:1;background:var(--bd);color:var(--bry);border-radius:50%;width:52px;height:52px;display:grid;place-items:center}
+.f i{position:relative;font-style:normal;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:var(--bd);color:var(--bry);border-radius:9px;padding:1px 8px}
+.s-lock .f{filter:saturate(.5) brightness(.85)}
+.s-today .f{animation:pl 2.4s infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(255,217,138,.0),0 8px 18px -8px rgba(160,30,90,.7)}50%{box-shadow:0 0 22px 4px rgba(255,217,138,.95)}}
+.s-lost .f{filter:grayscale(.7) brightness(.8);outline:2px dashed var(--bry);outline-offset:-6px}
+.foot{text-align:center;margin:26px auto 0;max-width:380px;font-weight:300;font-size:13px;line-height:1.7;color:#ffe3f0;text-shadow:0 1px 14px #14040f}
+#m{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(20,4,15,.7);backdrop-filter:blur(5px)}
+#m.on{display:flex}
+.card{position:relative;width:min(480px,100%);height:min(90svh,780px);background:var(--cr);border-radius:28px 28px 0 0;overflow:hidden;display:flex;flex-direction:column;animation:up .6s cubic-bezier(.16,1,.3,1)}
+.card.noph{height:auto}
+@media(min-width:620px){#m{align-items:center}.card{border-radius:28px}}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.pic{position:relative;flex:1 1 auto;min-height:40%;background:#ffd6e8;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 1.6s cubic-bezier(.16,1,.3,1)}
+.pi{position:absolute;inset:0;background:center/cover;transform:scale(1.15);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
+.card.go .pic{clip-path:inset(0)}.card.go .pi{transform:none}
+.sheet{padding:22px 24px calc(24px + env(safe-area-inset-bottom));color:var(--bry)}
+.n{font-size:12px;letter-spacing:4px;color:var(--rd);text-transform:uppercase;font-weight:600}
+.sheet h2{font-family:'Italiana',serif;font-weight:400;font-size:clamp(38px,11vw,54px);line-height:1.05;margin:6px 0 10px}
+.sheet p{font-weight:400;line-height:1.65;color:#6b2a52;font-size:16px}
+.ch{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(10px);transition:all .8s cubic-bezier(.25,1,.5,1)}
+.go .ch{opacity:1;transform:none;filter:none}
+.sheet .n,.sheet p,.btn,input{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.25,1,.5,1),transform .8s cubic-bezier(.25,1,.5,1)}
+.sheet .n{transition-delay:.5s}.sheet p{transition-delay:1s}.btn,input{transition-delay:1.3s}
+.go .n,.go p,.go .btn,.go input{opacity:1;transform:none}
+.btn{display:block;width:100%;margin-top:18px;padding:15px 22px;border-radius:30px;border:0;background:linear-gradient(180deg,#ff8fc0,var(--rd));color:#fff;font:600 13px 'Outfit';letter-spacing:2px;text-transform:uppercase}
+.btn.g{background:transparent;color:var(--bry);border:1px solid rgba(74,15,51,.35);margin-top:10px}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:var(--cr);color:var(--bry);font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+input{margin-top:16px;padding:14px 16px;border-radius:14px;border:1.5px solid #ffc2e0;background:#fff;color:var(--bry);font:400 16px 'Outfit';width:100%}
+#t{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--cr);color:var(--bry);padding:12px 20px;border-radius:24px;font-size:13px;opacity:0;transition:.4s;z-index:99;pointer-events:none;white-space:nowrap}
+#t.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<canvas id="gl"></canvas>
+<div class="page">
+<nav><b><i>✦</i>Adviento</b><span>Para Alba</span></nav>
+<header class="hero">
+  <div class="kick" data-r>Diciembre 2026</div>
+  <h1 data-r style="--d:80ms">Nuestro <em>Adviento</em></h1>
+  <p class="sub" data-r style="--d:200ms">Veinticuatro sobres, uno cada día. Solo se abre el de hoy, así que no dejes que se te pase.</p>
+  <a class="go" href="#cal" data-r style="--d:320ms">Abrir el calendario ↓</a>
+</header>
+<section id="cal">
+  <div class="head" data-r><div class="kick">Un sobre al día</div><h2>Tu calendario</h2><div id="count" class="kick" style="margin-top:10px"></div></div>
+  <div class="board" id="grid" data-r></div>
+  <p class="foot">Los sobres que se pasan no desaparecen del todo: solo Jota puede devolvértelos.</p>
+</section>
+</div>
+<div id="m"></div><div id="t"></div>
+<script type="module">
+import * as THREE from 'three';
+// ====== CONFIGURACIÓN ======
+const WA="34677320128", ANIO=2026, CODIGO="1224";
+const PREVIEW=true;   // true = todo abierto para probar · pon false antes de dárselo a Alba
+const TBD=["Sorpresa","Este regalo todavía es un secreto. Pronto sabrás qué es."]; // TODO: sustituir
+const R={
+1:["Día de decoración navideña","Hoy decoramos juntos: villancicos, luces y adornos por todas partes. Tú mandas en el árbol."],
+2:["Una napolitana","Hoy te invito a una napolitana, de las de verdad. Tú eliges dónde y cuándo."],
+3:["Un beso bonito","Un beso de los buenos, sin prisas y sin mirar el reloj. Canjeable cuando quieras."],
+4:["Comer en Honest Greens","Nos vamos a comer al Honest Greens. Tú eliges qué pedir."],
+5:["Día de ver Coraline","Manta, palomitas y Coraline. Una tarde de peli solo para nosotros."],
+6:["Noche de Overcooked","Noche de Overcooked. A ver si sobrevivimos a la cocina sin discutir."],
+7:["Tarde de manta y abrazos","Peli, manta, abrazos y cero planes. El sofá es nuestro."],
+8:["Chocolate con churros","Chocolate caliente y churros, que en diciembre saben aún mejor."],
+9:["Te ordeno la habitación","Yo me encargo de ordenarte la habitación. Tú solo mira cómo queda."],
+10:["Noche de estrellas","Manta, algo calentito y el cielo entero para nosotros. Sin móvil, solo mirar estrellas."],
+11:["Un masaje","Un masaje de los que te dejan como nueva. Tú pides, yo obedezco."],
+12:["Te digo que sí","Hoy te digo que sí a lo que me pidas. Piénsalo bien antes de reclamarlo."],
+13:["Atardecer en el aeropuerto","Vamos a ver el atardecer en el aeropuerto, con los aviones despegando contra un cielo en llamas."],
+14:["Paseo por el pantano","Un paseo tranquilo junto al pantano, hablando de todo y de nada."],
+15:["Día de mascarillas","Mascarillas, velas y música tranquila. Un día de spa casero para cuidarnos un poco."],
+16:["Te cocino lo que quieras","Hoy cocino lo que quieras. Tú eliges el menú y yo me pongo el delantal."],
+17:["Un Smöoy","Hoy te invito a un Smöoy. Tú eliges el sabor y los toppings."],
+18:["Paseo por la playa","Un paseo por la playa, con los zapatos en la mano si hace falta."],
+19:["Aljub y te regalo lo que quieras","Nos vamos al Aljub y te regalo lo que quieras. Ve pensándolo."],
+20:["Un audio bonito","Un audio mío, solo para ti, con cosas que quiero que sepas."],
+21:["Luces de Navidad","Nos vamos a ver las luces de Navidad, de la mano y bien abrigados."],
+22:["Galletas de Navidad","Hoy hacemos galletas de Navidad juntos. Prometo no comerme la masa antes."],
+23:["Cena romántica","Una cena romántica para los dos. Yo pongo el plan, tú solo ven guapa."],
+24:["Una carta de amor","El último sobre, el más especial: una carta de amor escrita a mano solo para ti."]};
+
+// ====== ESTADO ======
+const $=s=>document.querySelector(s), q=new URLSearchParams(location.search);
+let S;try{S=JSON.parse(localStorage.getItem('adv26'))||{}}catch(e){S={}}
+if(q.has('reset'))S={};S.open=S.open||{};S.claim=S.claim||{};
+const save=()=>{try{localStorage.setItem('adv26',JSON.stringify(S))}catch(e){}};save();
+function hoy(){if(q.has('dia'))return +q.get('dia');const n=new Date();if(n.getFullYear()<ANIO||(n.getFullYear()===ANIO&&n.getMonth()<11))return 0;if(n.getFullYear()>ANIO||n.getMonth()>11)return 99;return n.getDate()}
+function estado(d){if(S.open[d])return'open';if(PREVIEW)return'today';const h=hoy();return d>h?'lock':d===h?'today':'lost'}
+const ph=d=>`--ph:url('fotos/dia-${d}.jpg')`;
+const cap=d=>`<span>${(R[d]||TBD)[0]}</span>`;
+function render(){
+  $('#grid').innerHTML='<div class="bt">✦ Diciembre ✦</div>'+Array.from({length:24},(_,i)=>{const d=i+1,s=estado(d),o=s==='open';
+    return `<div class="cell c${d%4} s-${s}${o?' open':''}${S.claim[d]?' got':''}" data-d="${d}"><div class="ins" data-d="${d}" ${o?`style="${ph(d)}"`:''}>${o?cap(d):''}</div><div class="door"><div class="f"><b>${d}</b><i>${s==='lock'?'🔒':s==='lost'?'perdido':'✦'}</i></div></div></div>`}).join('');
+  $('#count').textContent=(hoy()<1&&!PREVIEW)?`Faltan ${Math.ceil((new Date(ANIO,11,1)-new Date())/864e5)} días para el primer sobre`:'';
+}
+// ====== MODAL ======
+const chars=t=>{let i=0;return[...t].map(c=>c===' '?' ':`<span class="ch" style="transition-delay:${(.7+i++*.035).toFixed(2)}s">${c}</span>`).join('')};
+function modal(bg,inner){const m=$('#m');m.innerHTML=`<div class="card${bg?'':' noph'}" id="cd">${bg?`<div class="pic"><div class="pi" style="background-image:url('${bg}')"></div></div>`:''}<button class="x" aria-label="Cerrar">✕</button><div class="sheet">${inner}</div></div>`;m.classList.add('on');setTimeout(()=>$('#cd').classList.add('go'),60)}
+$('#m').onclick=e=>{if(e.target.id==='m'||e.target.classList.contains('x'))$('#m').classList.remove('on')};
+const toast=t=>{const e=$('#t');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)};
+const wa=t=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank');
+function reward(d){const[t,desc]=R[d]||TBD;
+  modal(`fotos/dia-${d}.jpg`,`<div class="n">Día ${d}</div><h2>${chars(t)}</h2><p>${desc}</p><button class="btn" id="rc">${S.claim[d]?'Reclamado ✓ · avisar otra vez':'Reclamar regalo'}</button>`);
+  $('#rc').onclick=()=>{S.claim[d]=1;save();document.querySelector(`.cell[data-d="${d}"]`)?.classList.add('got');wa(`Hola Jota 🎄 Reclamo mi regalo del día ${d}: ${t}`)}}
+function perdido(d){
+  modal(null,`<div class="n">Día ${d}</div><h2>Sobre perdido</h2><p>Este día se te pasó, pero no está todo perdido: Jota puede devolvértelo. Pídeselo y, si te da el código, escríbelo aquí.</p><input id="c" placeholder="Código" inputmode="numeric" autocomplete="off"><button class="btn" id="ok">Recuperar sobre</button><button class="btn g" id="pe">Pedírselo a Jota</button>`);
+  $('#ok').onclick=()=>{if($('#c').value.trim()===CODIGO){$('#m').classList.remove('on');abrir(d)}else toast('Ese código no es el correcto')};
+  $('#pe').onclick=()=>wa(`Jota, se me pasó el día ${d} 🥺 ¿Cómo lo recupero?`)}
+function abrir(d){
+  const c=document.querySelector(`.cell[data-d="${d}"]`);S.open[d]=1;save();
+  c.className=`cell c${d%4} s-open open${S.claim[d]?' got':''}`;
+  const i=c.querySelector('.ins');i.style.cssText=ph(d);i.innerHTML=cap(d);
+  setTimeout(()=>reward(d),1000)}
+$('#grid').onclick=e=>{const c=e.target.closest('.cell');if(!c)return;const d=+c.dataset.d,s=estado(d);
+  if(s==='lock')return toast(`Todavía no… este sobre se abre el ${d} de diciembre ✨`);
+  if(s==='lost')return perdido(d);
+  if(s==='open')return reward(d);abrir(d)};
+render();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("vis");io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('[data-r]').forEach(e=>io.observe(e));
+// ====== ESCENA: adorno de cristal rosa + nieve + destellos ======
+try{
+const cv=$('#gl'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),pr=Math.min(devicePixelRatio,2);
+r.setPixelRatio(pr);const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.z=8;
+const g=new THREE.Group();sc.add(g);
+const bm=new THREE.ShaderMaterial({vertexShader:`varying vec3 n,v;void main(){n=normalize(normalMatrix*normal);vec4 m=modelViewMatrix*vec4(position,1.);v=-m.xyz;gl_Position=projectionMatrix*m;}`,
+fragmentShader:`varying vec3 n,v;void main(){vec3 N=normalize(n),V=normalize(v),L=normalize(vec3(-.6,.7,.7));float f=pow(1.-max(dot(N,V),0.),2.2),d=max(dot(N,L),0.);vec3 b=mix(vec3(1.,.5,.75),vec3(1.,.82,.92),d);float s=pow(max(dot(reflect(-L,N),V),0.),40.),s2=pow(max(dot(reflect(-normalize(vec3(.7,-.4,.5)),N),V),0.),20.)*.4;gl_FragColor=vec4(b*(.55+.45*d)+vec3(1.,.92,.96)*f*.7+s+s2,1.);}`});
+g.add(new THREE.Mesh(new THREE.SphereGeometry(1.95,64,48),bm));
+const gold=new THREE.MeshBasicMaterial({color:0xffd98a});
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,.36,24),gold);cap.position.y=2.1;
+const lp=new THREE.Mesh(new THREE.TorusGeometry(.2,.035,8,24),gold);lp.position.y=2.45;
+const rg=new THREE.Mesh(new THREE.TorusGeometry(1.97,.03,12,96),gold);rg.rotation.x=1.15;g.add(cap,lp,rg);
+const hm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:`varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`varying vec2 u;void main(){float d=length(u-.5)*2.;float a=pow(clamp(1.-d,0.,1.),2.2);gl_FragColor=vec4(vec3(1.,.45,.75)*a*1.3,a);}`});
+const hl=new THREE.Mesh(new THREE.PlaneGeometry(2,2),hm);hl.scale.setScalar(5.2);hl.position.z=-.6;g.add(hl);
+const U={t:{value:0}};
+function pts(n,fn,col,sz,sp,parent){const p=new Float32Array(n*3),s=new Float32Array(n);for(let i=0;i<n;i++){fn(p,i*3);s[i]=Math.random()}
+ const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(p,3));ge.setAttribute('s',new THREE.BufferAttribute(s,1));
+ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:U.t,sp:{value:sp},sz:{value:sz*pr},col:{value:new THREE.Color(col)}},
+ vertexShader:`attribute float s;uniform float t,sp,sz;varying float a;void main(){vec3 p=position;p.y=mod(p.y+6.-t*sp*(.4+s),12.)-6.;p.x+=sin(t*.5+s*20.)*.3;vec4 m=modelViewMatrix*vec4(p,1.);a=.5+.5*sin(t*2.+s*40.);gl_PointSize=sz*(.6+s)*(9./-m.z);gl_Position=projectionMatrix*m;}`,
+ fragmentShader:`uniform vec3 col;varying float a;void main(){float l=length(gl_PointCoord-.5);if(l>.5)discard;gl_FragColor=vec4(col,smoothstep(.5,0.,l)*a*.9);}`});
+ const o=new THREE.Points(ge,m);o.frustumCulled=false;(parent||sc).add(o)}
+pts(650,(p,i)=>{p[i]=(Math.random()-.5)*14;p[i+1]=(Math.random()-.5)*12;p[i+2]=Math.random()*9-6},0xffe3f0,6,.5);
+pts(80,(p,i)=>{const a=Math.random()*6.28,b=Math.acos(2*Math.random()-1),R=2.3+Math.random()*1.2;p[i]=R*Math.sin(b)*Math.cos(a);p[i+1]=R*Math.cos(b);p[i+2]=R*Math.sin(b)*Math.sin(a)},0xffd98a,9,0,g);
+const samp=(a,p)=>{const n=a.length-1,i=Math.min(n-1,Math.floor(p*n)),t=p*n-i;return a[i]+(a[i+1]-a[i])*t*t*(3-2*t)};
+const SX=[0,2.6,-2.6,0],SY=[-2.5,-.6,-.8,-2.4],SS=[.9,.8,.8,.9];
+function rs(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}rs();addEventListener('resize',rs);
+let cp=0,cx=0,cy=-2.5,cs=.9,spin=0,t0=performance.now(),last=t0;
+(function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1e3);last=now;const el=(now-t0)/1e3;U.t.value=el;
+ const mx=Math.max(1,document.documentElement.scrollHeight-innerHeight),tp=Math.min(1,Math.max(0,scrollY/mx));cp+=(tp-cp)*Math.min(1,dt*4.5);
+ const sw=Math.min(1,Math.max(.45,innerWidth/1200)),k=Math.min(1,dt*3.2);
+ cx+=(samp(SX,cp)*sw-cx)*k;cy+=(samp(SY,cp)-cy)*k;cs+=(samp(SS,cp)-cs)*k;spin+=dt*.12;
+ const e=Math.min(1,el/1.9),ent=-6*Math.pow(1-e,3);
+ g.position.set(cx,cy+ent,0);g.scale.setScalar(cs);g.rotation.y=spin+cp*Math.PI*1.4;g.rotation.z=.2;
+ r.render(sc,cam)})(t0);
+}catch(e){console.warn('WebGL no disponible',e)}
+</script></body></html>
